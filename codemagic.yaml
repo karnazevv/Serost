@@ -1,0 +1,24 @@
+workflows:
+  kotik-icon-pack:
+    name: Kotik Icon Pack APK
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    environment:
+      java: 17
+    scripts:
+      - name: Check project files
+        script: |
+          ls -la
+          find . -maxdepth 4 \( -name 'gradlew' -o -name 'settings.gradle' -o -name 'settings.gradle.kts' \) -print
+      - name: Build APK
+        script: |
+          if [ -f ./gradlew ]; then
+            chmod +x ./gradlew
+            ./gradlew assembleDebug
+          else
+            echo 'ERROR: gradlew not found in repository root.'
+            exit 1
+          fi
+    artifacts:
+      - '**/build/outputs/apk/debug/*.apk'
+      
